@@ -68,7 +68,7 @@ group NutritionOrderSupplement(source src, target tgt) extends BackboneElement {
 group NutritionOrderEnteralFormula(source src, target tgt) extends BackboneElement {
   src.baseFormulaType -> tgt.baseFormulaType;
   src.baseFormulaProductName -> tgt.baseFormulaProductName;
-  src.additiveType : CodeableConcept as s ->  tgt.additive as t,  t.type = s "additiveTypeCodeableConcept";
+  src.additiveType : CodeableConcept as s ->  tgt.additive as t,  t.type as at,  at.concept = s "additiveTypeCodeableConcept";
   src.additiveProductName as s ->  tgt.additive as t,  t.productName = s;
   src.caloricDensity -> tgt.caloricDensity;
   src.routeofAdministration -> tgt.routeOfAdministration;

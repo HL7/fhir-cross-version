@@ -33,7 +33,7 @@ group Location(source src : LocationR5, target tgt : LocationR4) extends DomainR
       s.availableEndTime -> te.closingTime;
     } "availableTime";
   } "hoursOfOperation";
-  src -> tgt.availabilityExceptions = (src.hoursOfOperation.notAvailableTime.description.join('\n')) "availabilityExceptions";
+  src as s where (s.hoursOfOperation.notAvailableTime.description.exists()) -> tgt.availabilityExceptions = (s.hoursOfOperation.notAvailableTime.description.join('\n')) "availabilityExceptions";
   src.endpoint -> tgt.endpoint;
 }
 

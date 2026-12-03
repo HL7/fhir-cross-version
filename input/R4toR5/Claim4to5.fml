@@ -131,7 +131,7 @@ group ClaimItem(source src, target tgt) extends BackboneElement {
   src.factor -> tgt.factor;
   src.net -> tgt.net;
   src.udi -> tgt.udi;
-  src.bodySite : CodeableConcept as s ->  tgt.bodySite as t,  t.site = s "bodySiteCodeableConcept";
+  src.bodySite : CodeableConcept as s ->  tgt.bodySite as t,  t.site as st,  st.concept = s "bodySiteCodeableConcept";
   src.encounter -> tgt.encounter;
   src.detail as s -> tgt.detail as t then ClaimItemDetail(s, t);
 }
